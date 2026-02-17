@@ -14,6 +14,13 @@ class Seller extends Model
         'business_name',
         'description',
         'status',
+        'profile_photo_path',
+        'banner_path',
+        'social_links',
+    ];
+
+    protected $casts = [
+        'social_links' => 'array',
     ];
 
     /**

@@ -43,9 +43,6 @@
     <div class="bg-white rounded-lg shadow-md p-6 mb-8">
         <h2 class="text-xl font-bold mb-4">Quick Actions</h2>
         <div class="flex gap-4">
-            <a href="{{ route('seller.books.create') }}" class="bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition">
-                + Add New Book
-            </a>
             <a href="{{ route('seller.books.index') }}" class="border border-primary-600 text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-primary-50 transition">
                 Manage Books
             </a>
@@ -84,7 +81,7 @@
                                     <div class="text-xs text-gray-600">{{ $order->user->phone }}</div>
                                 </td>
                                 <td class="px-4 py-3 text-sm">{{ $orderItems->count() }} item(s)</td>
-                                <td class="px-4 py-3 text-sm font-semibold">${{ number_format($itemsTotal, 2) }}</td>
+                                <td class="px-4 py-3 text-sm font-semibold">Ksh {{ number_format($itemsTotal, 2) }}</td>
                                 <td class="px-4 py-3 text-sm">{{ $order->created_at->format('M d, Y') }}</td>
                             </tr>
                         @endforeach

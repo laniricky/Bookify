@@ -22,8 +22,8 @@
                         <div class="flex-1">
                             <h3 class="font-bold text-lg">{{ $item->book->title }}</h3>
                             <p class="text-sm text-gray-600">by {{ $item->book->author }}</p>
-                            <p class="text-sm text-gray-500">Sold by {{ $item->book->seller->user->name }}</p>
-                            <p class="text-lg font-bold text-primary-600 mt-2">${{ number_format($item->book->price, 2) }}</p>
+                            <p class="text-sm text-gray-500">Sold by <a href="{{ route('stores.show', $item->book->seller) }}" class="text-primary-600 hover:underline">{{ $item->book->seller->user->name }}</a></p>
+                            <p class="text-lg font-bold text-primary-600 mt-2">Ksh {{ number_format($item->book->price, 2) }}</p>
                         </div>
                         <div class="flex flex-col justify-between items-end">
                             <form method="POST" action="{{ route('cart.remove', $item) }}">
@@ -38,7 +38,7 @@
                                     class="w-20 px-2 py-1 border border-gray-300 rounded">
                                 <button type="submit" class="text-primary-600 hover:text-primary-800 text-sm">Update</button>
                             </form>
-                            <p class="font-bold text-gray-800">${{ number_format($item->subtotal, 2) }}</p>
+                            <p class="font-bold text-gray-800">Ksh {{ number_format($item->subtotal, 2) }}</p>
                         </div>
                     </div>
                 @endforeach
@@ -51,11 +51,11 @@
                     <div class="space-y-2 mb-4">
                         <div class="flex justify-between">
                             <span>Items ({{ $cart->item_count }})</span>
-                            <span>${{ number_format($cart->total, 2) }}</span>
+                            <span>Ksh {{ number_format($cart->total, 2) }}</span>
                         </div>
                         <div class="border-t pt-2 flex justify-between font-bold text-lg">
                             <span>Total</span>
-                            <span class="text-primary-600">${{ number_format($cart->total, 2) }}</span>
+                            <span class="text-primary-600">Ksh {{ number_format($cart->total, 2) }}</span>
                         </div>
                     </div>
                     <a href="{{ route('checkout.index') }}" class="block w-full bg-primary-600 text-white text-center px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition">

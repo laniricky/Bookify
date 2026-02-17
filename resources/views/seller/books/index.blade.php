@@ -43,7 +43,7 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-sm">{{ $book->category->name }}</td>
-                            <td class="px-6 py-4 text-sm font-semibold">${{ number_format($book->price, 2) }}</td>
+                            <td class="px-6 py-4 text-sm font-semibold">Ksh {{ number_format($book->price, 2) }}</td>
                             <td class="px-6 py-4 text-sm">
                                 <span class="{{ $book->stock > 0 ? 'text-green-600' : 'text-red-600' }}">
                                     {{ $book->stock }}

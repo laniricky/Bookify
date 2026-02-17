@@ -68,16 +68,16 @@
                                 <h3 class="font-bold text-lg mb-1 truncate">{{ $book->title }}</h3>
                                 <p class="text-sm text-gray-600">by {{ $book->author }}</p>
                                 <p class="text-xs text-gray-500 mt-1">{{ $book->category->name }}</p>
-                                <p class="text-xs text-gray-500">Sold by {{ $book->seller->user->name }}</p>
+                                <p class="text-xs text-gray-500">Sold by <a href="{{ route('stores.show', $book->seller) }}" class="text-primary-600 hover:underline">{{ $book->seller->user->name }}</a></p>
                                 <div class="mt-3 flex items-center justify-between">
-                                    <span class="text-xl font-bold text-primary-600">${{ number_format($book->price, 2) }}</span>
+                                    <span class="text-xl font-bold text-primary-600">Ksh {{ number_format($book->price, 2) }}</span>
                                     <a href="{{ route('marketplace.show', $book) }}" class="bg-primary-600 text-white px-4 py-2 rounded text-sm hover:bg-primary-700 transition">
                                         View Details
                                     </a>
                                 </div>
                             </div>
                         </div>
-                    @ endforeach
+                    @endforeach
                 </div>
 
                 <!-- Pagination -->

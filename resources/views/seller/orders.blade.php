@@ -40,14 +40,14 @@
                             <div class="flex justify-between py-2 border-b last:border-b-0">
                                 <div>
                                     <p class="font-medium">{{ $item->book->title }}</p>
-                                    <p class="text-sm text-gray-600">Qty: {{ $item->quantity }} × ${{ number_format($item->price, 2) }}</p>
+                                    <p class="text-sm text-gray-600">Qty: {{ $item->quantity }} × Ksh {{ number_format($item->price, 2) }}</p>
                                 </div>
-                                <p class="font-bold">${{ number_format($item->subtotal, 2) }}</p>
+                                <p class="font-bold">Ksh {{ number_format($item->subtotal, 2) }}</p>
                             </div>
                         @endforeach
                         <div class="flex justify-between pt-3 mt-3 border-t font-bold">
                             <span>Your Total:</span>
-                            <span class="text-primary-600">${{ number_format($itemsTotal, 2) }}</span>
+                            <span class="text-primary-600">Ksh {{ number_format($itemsTotal, 2) }}</span>
                         </div>
                     </div>
                 </div>

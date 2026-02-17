@@ -31,7 +31,7 @@
                 </div>
 
                 <div class="mb-6">
-                    <span class="text-4xl font-bold text-primary-600">${{ number_format($book-> price, 2) }}</span>
+                    <span class="text-4xl font-bold text-primary-600">Ksh {{ number_format($book-> price, 2) }}</span>
                 </div>
 
                 @if($book->description)
@@ -50,7 +50,7 @@
 
                 <div class="mb-6 border-t pt-4">
                     <h3 class="font-bold text-lg mb-2">Seller Information</h3>
-                    <p class="text-gray-700">{{ $book->seller->user->name }}</p>
+                    <p class="text-gray-700">Sold by <a href="{{ route('stores.show', $book->seller) }}" class="text-primary-600 hover:underline">{{ $book->seller->user->name }}</a></p>
                     @if($book->seller->business_name)
                         <p class="text-sm text-gray-600">{{ $book->seller->business_name }}</p>
                     @endif
@@ -99,7 +99,7 @@
                             <h3 class="font-bold truncate">{{ $relatedBook->title }}</h3>
                             <p class="text-sm text-gray-600">{{ $relatedBook->author }}</p>
                             <div class="mt-2 flex justify-between items-center">
-                                <span class="font-bold text-primary-600">${{ number_format($relatedBook->price, 2) }}</span>
+                                <span class="font-bold text-primary-600">Ksh {{ number_format($relatedBook->price, 2) }}</span>
                                 <a href="{{ route('marketplace.show', $relatedBook) }}" class="text-sm text-primary-600 hover:text-primary-700">View →</a>
                             </div>
                         </div>

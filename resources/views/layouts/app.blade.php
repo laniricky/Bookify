@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="min-h-screen bg-[#fdfaf6] font-sans text-gray-800" x-data="{ mobileMenuOpen: false }">
+<body class="min-h-screen bg-primary-50 font-sans text-gray-800" x-data="{ mobileMenuOpen: false }">
     <!-- Navigation -->
     <nav class="bg-white shadow-lg sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,6 +26,7 @@
                 <div class="hidden md:flex md:items-center md:space-x-8">
                     <a href="{{ route('home') }}" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition">Home</a>
                     <a href="{{ route('marketplace.index') }}" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition">Browse Books</a>
+                    <a href="{{ route('stores.index') }}" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition">Bookstores</a>
                     
                     @auth
                         <a href="{{ route('cart.index') }}" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition relative">
@@ -72,6 +73,7 @@
             <div class="px-2 pt-2 pb-3 space-y-1">
                 <a href="{{ route('home') }}" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Home</a>
                 <a href="{{ route('marketplace.index') }}" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Browse Books</a>
+                <a href="{{ route('stores.index') }}" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Bookstores</a>
                 
                 @auth
                     <a href="{{ route('cart.index') }}" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Cart</a>

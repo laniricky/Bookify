@@ -3,25 +3,7 @@
 @section('title', 'Home')
 
 @section('content')
-<!-- Hero Section -->
-<div class="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-    <div class="max-w-7xl mx-auto px-4 py-20">
-        <div class="text-center">
-            <h1 class="text-5xl font-bold font-serif mb-6 text-white">Welcome to Bookify</h1>
-            <p class="text-xl mb-8 text-primary-100 font-light">Discover amazing books from trusted sellers worldwide</p>
-            <div class="flex justify-center gap-4">
-                <a href="{{ route('marketplace.index') }}" class="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition transform hover:scale-105">
-                    Browse Books
-                </a>
-                @guest
-                    <a href="{{ route('seller.register') }}" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary-600 transition transform hover:scale-105">
-                        Start Selling
-                    </a>
-                @endguest
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <!-- Featured Books -->
 <div class="max-w-7xl mx-auto px-4 py-16">
@@ -43,7 +25,7 @@
                         <p class="text-sm text-gray-600 mb-2">by {{ $book->author }}</p>
                         <p class="text-xs text-gray-500 mb-2">{{ $book->category->name }}</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-xl font-bold text-primary-600">${{ number_format($book->price, 2) }}</span>
+                            <span class="text-xl font-bold text-primary-600">Ksh {{ number_format($book->price, 2) }}</span>
                             <a href="{{ route('marketplace.show', $book) }}" class="bg-primary-600 text-white px-4 py-2 rounded text-sm hover:bg-primary-700 transition">
                                 View
                             </a>
@@ -57,14 +39,14 @@
     @endif
 
     <div class="text-center mt-8">
-        <a href="{{ route('marketplace.index') }}" class="inline-block bg-gold-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gold-600 transition shadow-md">
+        <a href="{{ route('marketplace.index') }}" class="inline-block bg-sage-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-sage-600 transition shadow-md">
             View All Books  →
         </a>
     </div>
 </div>
 
 <!-- Categories -->
-<div class="bg-gold-50 py-16">
+<div class="bg-sage-50 py-16">
     <div class="max-w-7xl mx-auto px-4">
         <h2 class="text-3xl font-bold font-serif mb-8 text-primary-900">Browse by Category</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -96,6 +78,23 @@
             <div class="text-5xl mb-4">📞</div>
             <h3 class="text-xl font-bold mb-2">Direct Contact</h3>
             <p class="text-gray-600">Seller contacts you to arrange payment and delivery</p>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="bg-primary-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <p class="text-2xl mb-8 font-serif font-light text-primary-100">Discover amazing books from trusted sellers worldwide</p>
+        <div class="flex justify-center gap-4">
+            <a href="{{ route('marketplace.index') }}" class="bg-white text-primary-900 px-8 py-3 rounded-lg font-semibold hover:bg-sage-500 hover:text-white transition transform hover:scale-105">
+                Browse Books
+            </a>
+            @guest
+                <a href="{{ route('seller.register') }}" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary-900 transition transform hover:scale-105">
+                    Start Selling
+                </a>
+            @endguest
         </div>
     </div>
 </div>

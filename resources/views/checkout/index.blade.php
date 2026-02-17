@@ -24,10 +24,10 @@
                     <div class="flex justify-between items-center py-3 border-b last:border-b-0">
                         <div>
                             <p class="font-semibold">{{ $item->book->title }}</p>
-                            <p class="text-sm text-gray-600">Qty: {{ $item->quantity }} × ${{ number_format($item->book->price, 2) }}</p>
-                            <p class="text-xs text-gray-500">Seller: {{ $item->book->seller->user->name }}</p>
+                            <p class="text-sm text-gray-600">Qty: {{ $item->quantity }} × Ksh {{ number_format($item->book->price, 2) }}</p>
+                            <p class="text-xs text-gray-500">Seller: <a href="{{ route('stores.show', $item->book->seller) }}" class="text-primary-600 hover:underline">{{ $item->book->seller->user->name }}</a></p>
                         </div>
-                        <p class="font-bold">${{ number_format($item->subtotal, 2) }}</p>
+                        <p class="font-bold">Ksh {{ number_format($item->subtotal, 2) }}</p>
                     </div>
                 @endforeach
             </div>
@@ -38,7 +38,7 @@
             <div class="bg-white rounded-lg shadow-md p-6 sticky top-20">
                 <h2 class="text-xl font-bold mb-4">Order Total</h2>
                 <div class="text-3xl font-bold text-primary-600 mb-6">
-                    ${{ number_format($cart->total, 2) }}
+                    Ksh {{ number_format($cart->total, 2) }}
                 </div>
 
                 <div class="bg-yellow-50 border border-yellow-300 rounded-lg p-4 mb-6">

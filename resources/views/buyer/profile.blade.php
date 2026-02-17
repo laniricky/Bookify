@@ -91,7 +91,7 @@
                                     <p class="text-sm text-gray-600">{{ $order->created_at->format('F d, Y') }}</p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="font-bold text-primary-600">${{ number_format($order->total_amount, 2) }}</p>
+                                    <p class="font-bold text-primary-600">Ksh {{ number_format($order->total_amount, 2) }}</p>
                                     <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded">{{ ucfirst($order->status) }}</span>
                                 </div>
                             </div>

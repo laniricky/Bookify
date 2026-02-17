@@ -8,7 +8,7 @@
         <div class="text-6xl mb-4">✅</div>
         <h1 class="text-3xl font-bold text-green-600 mb-4">Order Placed Successfully!</h1>
         <p class="text-lg text-gray-700 mb-2">Order Number: <strong>{{ $order->order_number }}</strong></p>
-        <p class="text-gray-600 mb-8">Total Amount: <strong class="text-2xl text-primary-600">${{ number_format($order->total_amount, 2) }}</strong></p>
+        <p class="text-gray-600 mb-8">Total Amount: <strong class="text-2xl text-primary-600">Ksh {{ number_format($order->total_amount, 2) }}</strong></p>
 
         <div class="bg-blue-50 border border-blue-300 rounded-lg p-6 mb-8">
             <h2 class="font-bold text-lg mb-3 text-blue-900">📞 What Happens Next?</h2>
@@ -34,7 +34,7 @@
                     <p class="text-sm text-gray-600">{{ $seller->user->email }} | {{ $seller->user->phone }}</p>
                     <ul class="mt-2 text-sm text-gray-700">
                         @foreach($items as $item)
-                            <li>• {{ $item->book->title }} ({{ $item->quantity }}x) - ${{ number_format($item->subtotal, 2) }}</li>
+                            <li>• {{ $item->book->title }} ({{ $item->quantity }}x) - Ksh {{ number_format($item->subtotal, 2) }}</li>
                         @endforeach
                     </ul>
                 </div>

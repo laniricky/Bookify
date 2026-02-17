@@ -62,7 +62,7 @@
                                 <p class="text-xs text-gray-600">{{ $order->user->name }}</p>
                             </div>
                             <div class="text-right">
-                                <p class="font-bold text-sm">${{ number_format($order->total_amount, 2) }}</p>
+                                <p class="font-bold text-sm">Ksh {{ number_format($order->total_amount, 2) }}</p>
                                 <p class="text-xs text-gray-600">{{ $order->created_at->diffForHumans() }}</p>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                                 <p class="font-semibold text-sm truncate">{{ $book->title }}</p>
                                 <p class="text-xs text-gray-600">by {{ $book->author }} • {{ $book->seller->user->name }}</p>
                             </div>
-                            <p class="font-bold text-sm text-primary-600 ml-2">${{ number_format($book->price, 2) }}</p>
+                            <p class="font-bold text-sm text-primary-600 ml-2">Ksh {{ number_format($book->price, 2) }}</p>
                         </div>
                     @endforeach
                 </div>
